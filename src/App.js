@@ -1,9 +1,11 @@
 import { createBrowserRouter, RouterProvider } from 'react-router-dom';
-import HomePage from './pages/Home'; 
+import HomePage from './pages/Home';
 import ProductsPage from './pages/Products';
 import RootLayout from './pages/Root';
 import ErrorPage from './pages/Error';
+import ProductDetailPage from './pages/ProductDetail';
 
+// absolute routing with direct paths
 const router = createBrowserRouter([
   {
     path: '/',  
@@ -11,16 +13,47 @@ const router = createBrowserRouter([
     errorElement: <ErrorPage />,
     children: [
       {
-        path: '/',
+        index: true,
         element: <HomePage />
       },
+      // {
+      //   path: '',
+      //   element: <HomePage />
+      // },
       {
-        path: '/products',
+        path: 'products',
         element: <ProductsPage />
+      },
+      {
+        path: 'products/:productId',
+        element: <ProductDetailPage />
       }
     ]
   },
 ]);
+
+// Dynamic routing with nested paths
+// const router = createBrowserRouter([
+//   {
+//     path: '/root',  
+//     element: <RootLayout />,
+//     errorElement: <ErrorPage />,
+//     children: [
+//       {
+//         path: '',
+//         element: <HomePage />
+//       },
+//       {
+//         path: 'products',
+//         element: <ProductsPage />
+//       },
+//       {
+//         path: 'products/:productId',
+//         element: <ProductDetailPage />
+//       }
+//     ]
+//   },
+// ]);
 
 function App() {
   return <RouterProvider router={router} />;
